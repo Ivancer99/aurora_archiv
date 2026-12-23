@@ -1,0 +1,37 @@
+name: Archivio e verifica modelli aurora
+
+# Ogni 3 ore: salva le previsioni di Kp di ogni modello, scarica il Kp misurato (GFZ Potsdam)
+# e ricalcola l'affidabilità di ogni modello. L'app Meteo legge scores.json da questa repo pubblica.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      diag:
+        description: "Annota il formato di tutte le fonti nel log"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aurora-archivio
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Aggiorna previsioni, misure e punteggi
+        run: python3 tools/aurora_archive.py . ${{ inputs.diag && '--diag' || '' }}
+
+      - name: Salva
+        run: |
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A snap obs.json phi.json scores.json
+          git commit -qm "Aurora: aggiornamento $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "nessuna novità"; exit 0; }
+          git pull -q --rebase origin main && git push -q origin HEAD:main
