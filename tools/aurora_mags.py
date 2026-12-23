@@ -78,23 +78,39 @@ def gin_list():
     return out
 
 
+GIN_DEBUG = []
 def gin_one(st):
     try:
         days = sorted({(NOW - timedelta(hours=2)).strftime('%Y-%m-%d'), NOW.strftime('%Y-%m-%d')})
         times, H = [], []
         for d in days:
-            j = json.loads(get(GIN + f'Request=GetData&format=json&observatoryIagaCode={st["id"]}&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate={d}&dataDuration=1', 60))
-            comp = {k.upper(): v for k, v in j.items() if isinstance(v, list) and k.lower() != 'datetime' and v and isinstance(v[0], (int, float))}
+            for state in ('best-avail', 'adj-or-rep'):
+                try:
+                    j = json.loads(get(GIN + f'Request=GetData&format=json&observatoryIagaCode={st["id"]}&samplesPerDay=minute&publicationState={state}&dataStartDate={d}&dataDuration=1', 60))
+                    break
+                except Exception:
+                    j = None
+            if not j: continue
+            def num(v): return isinstance(v, list) and any(isinstance(x, (int, float)) for x in v[:50] + v[-50:])
+            comp = {}
+            for k, v in j.items():
+                if k.lower() == 'datetime' or not num(v): continue
+                key = re.sub(r'[^a-z]', '', k.lower())
+                comp[key[-1:].upper() if key[-1:] in 'xyzhdfg' else key.upper()] = v
             tt = [pdt(t) for t in j.get('datetime', [])]
             if 'H' in comp:
                 hh = comp['H']
             elif 'X' in comp and 'Y' in comp:
-                hh = [math.hypot(x, y) if x < 90000 and y < 90000 else None for x, y in zip(comp['X'], comp['Y'])]
+                hh = [math.hypot(x, y) if isinstance(x, (int, float)) and isinstance(y, (int, float)) and abs(x) < 90000 and abs(y) < 90000 else None for x, y in zip(comp['X'], comp['Y'])]
             else:
-                return None
-            times += tt; H += [h if h is not None and h < 90000 else None for h in hh]
-        return summarize(st, times, H)
-    except Exception:
+                if len(GIN_DEBUG) < 3: GIN_DEBUG.append((st['id'], list(j.keys())[:12]))
+                continue
+            times += tt; H += [h if isinstance(h, (int, float)) and abs(h) < 90000 else None for h in hh]
+        r = summarize(st, times, H)
+        if not r and len(GIN_DEBUG) < 6: GIN_DEBUG.append((st['id'], 'nessun dato recente', sum(1 for h in H if h is not None)))
+        return r
+    except Exception as e:
+        if len(GIN_DEBUG) < 6: GIN_DEBUG.append((st['id'], str(e)[:80]))
         return None
 
 
@@ -161,6 +177,7 @@ def main():
         gl = gin_list(); print('INTERMAGNET:', len(gl), 'osservatori')
         with ThreadPoolExecutor(10) as ex:
             st += [r for r in ex.map(gin_one, gl) if r]
+        print('INTERMAGNET con dati recenti:', len(st), '· esempi di stazioni senza:', GIN_DEBUG)
     except Exception as e:
         print('GIN non disponibile', e)
     try: us = usgs_all()
