@@ -30,3 +30,28 @@ if cmd in ('mag', 'all'):
     show('IMAGE realtime', 'https://space.fmi.fi/image/realtime/UT/', 2500)
     show('NRCan', 'https://geomag.nrcan.gc.ca/data-donnee/sd-en.php', 1200)
     show('TGO', 'https://flux.phys.uit.no/geomag.html', 1500)
+
+if cmd == 'mag2':
+    d = now.strftime('%Y-%m-%d')
+    for v in [f'Request=GetData&format=IAGA2002&testObsys=0&observatoryIagaCode=LER&samplesPerDay=minute&publicationState=Best+available&dataStartDate={d}&dataDuration=1',
+              f'Request=GetData&format=IAGA2002&observatoryIagaCode=LER&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate={d}&dataDuration=1',
+              f'Request=GetData&format=json&observatoryIagaCode=ESK&samplesPerDay=minute&publicationState=adj-or-rep&dataStartDate={d}&dataDuration=1']:
+        st, t = get('https://imag-data.bgs.ac.uk/GIN_V1/GINServices?' + v); lines = t.splitlines()
+        print(f'\n=== GIN [{st}] {v}\n' + '\n'.join(lines[:3] + ['...'] + lines[-4:])[:1500])
+    st, t = get('https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetCapabilities&format=json')
+    try:
+        L = json.loads(t)['ObservatoryList']; print('\nGIN osservatori', len(L), ' '.join(o['IagaCode'] for o in L))
+    except Exception as e: print('caps', e)
+    st, t = get('https://space.fmi.fi/image/realtime/UT/')
+    i = t.find('function Print_TEXT'); print('\n=== IMAGE Print_TEXT\n' + t[i:i+700])
+    print('IMAGE stazioni:', sorted(set(re.findall(r'Print_(?:XYZ_HDF|TEXT)\("([A-Z]{3})"', t)))[:80])
+    print('IMAGE righe:', re.findall(r'<td[^>]*>([^<]{2,40})</td>', t)[:120])
+    for u in ['https://aurorawatch-api.lancs.ac.uk/0.2/project/awn.xml']:
+        st, t = get(u); print('\nAWN siti:', re.findall(r'<site id="site:AWN:(\w+)".*?<location>([^<]+)</location>.*?<latitude>([^<]+)</latitude><longitude>([^<]+)</longitude>', t)[:40])
+    for u in ['https://aurorawatch-api.lancs.ac.uk/0.2/status/project/awn/lan/activity.xml', 'https://aurorawatch-api.lancs.ac.uk/0.2/project/awn/lan.xml',
+              'https://aurorawatch-api.lancs.ac.uk/0.2/status/project/awn/site-activity/lan.xml', 'https://aurorawatch-api.lancs.ac.uk/0.2/status/current-status.xml']:
+        show('AWN', u, 600)
+    st, t = get('https://geomag.usgs.gov/ws/observatories/')
+    try:
+        F = json.loads(t)['features']; print('\nUSGS', len(F), [(f['id'], f['properties'].get('agency'), f['geometry']['coordinates'][:2]) for f in F])
+    except Exception as e: print(e)
