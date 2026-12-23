@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:50",
+ "updated": "2026-12-23T14:34",
  "source_obs": "GFZ Potsdam Kp (CC BY 4.0)",
  "names": {
   "noaa": "NOAA SWPC (3 giorni)",
@@ -151,27 +151,12 @@
     }
    }
   },
-  "hpo_mean": {
+  "hpo_aceprop": {
    "0-24": {
     "n": 1,
-    "mae": 1.33,
-    "rmse": 1.33,
-    "bias": 1.33,
-    "mae_active": null,
-    "n_active": 0,
-    "storms": {
-     "hit": 0,
-     "miss": 0,
-     "false": 0
-    }
-   }
-  },
-  "hpo_swpc": {
-   "0-24": {
-    "n": 1,
-    "mae": 1.67,
-    "rmse": 1.67,
-    "bias": 1.67,
+    "mae": 0.67,
+    "rmse": 0.67,
+    "bias": 0.67,
     "mae_active": null,
     "n_active": 0,
     "storms": {
@@ -196,12 +181,27 @@
     }
    }
   },
-  "hpo_aceprop": {
+  "hpo_mean": {
    "0-24": {
     "n": 1,
-    "mae": 0.67,
-    "rmse": 0.67,
-    "bias": 0.67,
+    "mae": 1.33,
+    "rmse": 1.33,
+    "bias": 1.33,
+    "mae_active": null,
+    "n_active": 0,
+    "storms": {
+     "hit": 0,
+     "miss": 0,
+     "false": 0
+    }
+   }
+  },
+  "hpo_swpc": {
+   "0-24": {
+    "n": 1,
+    "mae": 1.67,
+    "rmse": 1.67,
+    "bias": 1.67,
     "mae_active": null,
     "n_active": 0,
     "storms": {
@@ -336,66 +336,6 @@
     }
    }
   },
-  "gfz_swift": {
-   "0-24": {
-    "n": 1,
-    "mae": 4.0,
-    "rmse": 4.0,
-    "bias": 4.0,
-    "mae_active": null,
-    "n_active": 0,
-    "storms": {
-     "hit": 0,
-     "miss": 0,
-     "false": 1
-    }
-   }
-  },
-  "hpo_mean": {
-   "0-24": {
-    "n": 1,
-    "mae": 1.33,
-    "rmse": 1.33,
-    "bias": 1.33,
-    "mae_active": null,
-    "n_active": 0,
-    "storms": {
-     "hit": 0,
-     "miss": 0,
-     "false": 0
-    }
-   }
-  },
-  "hpo_swpc": {
-   "0-24": {
-    "n": 1,
-    "mae": 1.67,
-    "rmse": 1.67,
-    "bias": 1.67,
-    "mae_active": null,
-    "n_active": 0,
-    "storms": {
-     "hit": 0,
-     "miss": 0,
-     "false": 0
-    }
-   }
-  },
-  "hpo_enlil": {
-   "0-24": {
-    "n": 1,
-    "mae": 1.0,
-    "rmse": 1.0,
-    "bias": 1.0,
-    "mae_active": null,
-    "n_active": 0,
-    "storms": {
-     "hit": 0,
-     "miss": 0,
-     "false": 0
-    }
-   }
-  },
   "hpo_euhforia": {
    "0-24": {
     "n": 8,
@@ -437,12 +377,72 @@
     }
    }
   },
+  "gfz_swift": {
+   "0-24": {
+    "n": 1,
+    "mae": 4.0,
+    "rmse": 4.0,
+    "bias": 4.0,
+    "mae_active": null,
+    "n_active": 0,
+    "storms": {
+     "hit": 0,
+     "miss": 0,
+     "false": 1
+    }
+   }
+  },
   "hpo_aceprop": {
    "0-24": {
     "n": 1,
     "mae": 0.67,
     "rmse": 0.67,
     "bias": 0.67,
+    "mae_active": null,
+    "n_active": 0,
+    "storms": {
+     "hit": 0,
+     "miss": 0,
+     "false": 0
+    }
+   }
+  },
+  "hpo_enlil": {
+   "0-24": {
+    "n": 1,
+    "mae": 1.0,
+    "rmse": 1.0,
+    "bias": 1.0,
+    "mae_active": null,
+    "n_active": 0,
+    "storms": {
+     "hit": 0,
+     "miss": 0,
+     "false": 0
+    }
+   }
+  },
+  "hpo_mean": {
+   "0-24": {
+    "n": 1,
+    "mae": 1.33,
+    "rmse": 1.33,
+    "bias": 1.33,
+    "mae_active": null,
+    "n_active": 0,
+    "storms": {
+     "hit": 0,
+     "miss": 0,
+     "false": 0
+    }
+   }
+  },
+  "hpo_swpc": {
+   "0-24": {
+    "n": 1,
+    "mae": 1.67,
+    "rmse": 1.67,
+    "bias": 1.67,
     "mae_active": null,
     "n_active": 0,
     "storms": {
@@ -577,66 +577,6 @@
     }
    }
   },
-  "gfz_swift": {
-   "0-24": {
-    "n": 1,
-    "mae": 4.0,
-    "rmse": 4.0,
-    "bias": 4.0,
-    "mae_active": null,
-    "n_active": 0,
-    "storms": {
-     "hit": 0,
-     "miss": 0,
-     "false": 1
-    }
-   }
-  },
-  "hpo_mean": {
-   "0-24": {
-    "n": 1,
-    "mae": 1.33,
-    "rmse": 1.33,
-    "bias": 1.33,
-    "mae_active": null,
-    "n_active": 0,
-    "storms": {
-     "hit": 0,
-     "miss": 0,
-     "false": 0
-    }
-   }
-  },
-  "hpo_swpc": {
-   "0-24": {
-    "n": 1,
-    "mae": 1.67,
-    "rmse": 1.67,
-    "bias": 1.67,
-    "mae_active": null,
-    "n_active": 0,
-    "storms": {
-     "hit": 0,
-     "miss": 0,
-     "false": 0
-    }
-   }
-  },
-  "hpo_enlil": {
-   "0-24": {
-    "n": 1,
-    "mae": 1.0,
-    "rmse": 1.0,
-    "bias": 1.0,
-    "mae_active": null,
-    "n_active": 0,
-    "storms": {
-     "hit": 0,
-     "miss": 0,
-     "false": 0
-    }
-   }
-  },
   "hpo_euhforia": {
    "0-24": {
     "n": 8,
@@ -678,12 +618,72 @@
     }
    }
   },
+  "gfz_swift": {
+   "0-24": {
+    "n": 1,
+    "mae": 4.0,
+    "rmse": 4.0,
+    "bias": 4.0,
+    "mae_active": null,
+    "n_active": 0,
+    "storms": {
+     "hit": 0,
+     "miss": 0,
+     "false": 1
+    }
+   }
+  },
   "hpo_aceprop": {
    "0-24": {
     "n": 1,
     "mae": 0.67,
     "rmse": 0.67,
     "bias": 0.67,
+    "mae_active": null,
+    "n_active": 0,
+    "storms": {
+     "hit": 0,
+     "miss": 0,
+     "false": 0
+    }
+   }
+  },
+  "hpo_enlil": {
+   "0-24": {
+    "n": 1,
+    "mae": 1.0,
+    "rmse": 1.0,
+    "bias": 1.0,
+    "mae_active": null,
+    "n_active": 0,
+    "storms": {
+     "hit": 0,
+     "miss": 0,
+     "false": 0
+    }
+   }
+  },
+  "hpo_mean": {
+   "0-24": {
+    "n": 1,
+    "mae": 1.33,
+    "rmse": 1.33,
+    "bias": 1.33,
+    "mae_active": null,
+    "n_active": 0,
+    "storms": {
+     "hit": 0,
+     "miss": 0,
+     "false": 0
+    }
+   }
+  },
+  "hpo_swpc": {
+   "0-24": {
+    "n": 1,
+    "mae": 1.67,
+    "rmse": 1.67,
+    "bias": 1.67,
     "mae_active": null,
     "n_active": 0,
     "storms": {
@@ -709,18 +709,24 @@
    }
   }
  },
- "nowcast": null,
+ "nowcast": {
+  "a": -0.205,
+  "b": 0.7629,
+  "mae": 0.349,
+  "n": 8,
+  "formula": "Kp = a + b*ln(1 + Phi/1000), Phi = v^(4/3) Bt^(2/3) sin^(8/3)(theta/2) medio sullo slot"
+ },
  "counts": {
-  "noaa27": 1,
+  "hpo_swpc": 1,
   "noaa": 800,
+  "recur27": 746,
+  "persist": 799,
   "hpo_aceprop": 1,
   "hpo_mean": 1,
   "gfz_swift": 1,
-  "recur27": 746,
-  "hpo_enlil": 1,
   "hpo_euhforia": 1,
-  "hpo_swpc": 1,
-  "persist": 799
+  "noaa27": 1,
+  "hpo_enlil": 1
  },
  "weights": {
   "0-24": {
