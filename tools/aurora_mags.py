@@ -106,7 +106,7 @@ def usgs_all():
         print('USGS elenco non disponibile', e); return out
     s, e = (NOW - timedelta(hours=3)).strftime('%Y-%m-%dT%H:%M:%SZ'), NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
     def one(f):
-        if f['properties'].get('agency') != 'USGS' or f['id'] in ('BDT',) or 'test' in f['properties']['name'].lower():
+        if f['properties'].get('agency') != 'USGS' or f['id'] in ('BDT',) or 'test' in f['properties']['name'].lower() or not f.get('geometry'):
             return None
         lon, lat = f['geometry']['coordinates'][:2]
         st = {'id': f['id'], 'name': f['properties']['name'], 'lat': lat, 'lon': lon - 360 if lon > 180 else lon, 'src': 'USGS'}
@@ -163,7 +163,10 @@ def main():
             st += [r for r in ex.map(gin_one, gl) if r]
     except Exception as e:
         print('GIN non disponibile', e)
-    us = usgs_all(); im = image_all()
+    try: us = usgs_all()
+    except Exception as e: print('USGS errore', e); us = []
+    try: im = image_all()
+    except Exception as e: print('IMAGE errore', e); im = []
     # USGS e IMAGE sono più tempestivi di GIN per le stesse stazioni: sostituiscono il doppione
     for extra in (us, im):
         for s in extra:
