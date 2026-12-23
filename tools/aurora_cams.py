@@ -72,6 +72,9 @@ CAMS = [
 
 import os
 GEO = 'geo.json'   # cache dei luoghi già cercati (Nominatim)
+# luoghi che il geocoder non trova o confonde (es. "Davis Station" in Antartide, non in California)
+MANUAL = {'Davis Station': [-68.577, 77.967], 'Laupstad, Lofoten': [68.31, 14.83], 'Hella Landhotel': [63.85, -20.40],
+          'Pizzo Matro, Ticino': [46.43, 8.93], 'Shetland Islands, Scotland': [59.86, -1.27]}
 
 def scrape_swl():
     """Elenco di webcam di SpaceWeatherLive: didascalia + collegamento (immagine, video YouTube o pagina)."""
@@ -97,6 +100,7 @@ def kind(u):
 
 def geocode(name, cache):
     q = re.sub(r'\(.*?\)|\bby\b.*$|\d+$', '', name).strip(' ,')
+    if q in MANUAL: return MANUAL[q]
     if q in cache: return cache[q]
     try:
         time.sleep(1.1)
@@ -113,9 +117,9 @@ def check(out_file):
     items = [{'name': n, 'lat': la, 'lon': lo, 'url': u, 'link': l, 'src': 'curata'} for n, la, lo, u, l in CAMS]
     have = {i['url'] for i in items}
     for e in scrape_swl():
-        if e['url'] in have: continue
         if kind(e['url']) == 'web' and 'allskycam.com/u.php?u=' in e['url']:   # pagina allskycam -> immagine diretta
             e['url'] = 'https://www.allskycam.com/u/' + e['url'].split('u=')[1].split('&')[0] + '/latest_full.jpg'
+        if e['url'] in have: continue
         pos = geocode(e['name'], cache)
         if not pos: continue
         items.append({'name': e['name'], 'lat': pos[0], 'lon': pos[1], 'url': e['url'], 'link': e['url'], 'src': 'SpaceWeatherLive'}); have.add(e['url'])
@@ -130,6 +134,7 @@ def check(out_file):
             c.update(ok=len(b) > 5000, bytes=len(b))
             if lm:
                 d = parsedate_to_datetime(lm); c['lm'] = d.strftime('%Y-%m-%dT%H:%M'); c['age_h'] = round((now - d).total_seconds() / 3600, 1)
+                if c['age_h'] > 72: c.update(ok=False, err='immagine ferma da %d giorni' % (c['age_h'] // 24))
         except Exception as e:
             msg = str(e)
             c.update(ok=None if 'unreachable' in msg or 'Name or service' in msg else False, err=msg[:120])
