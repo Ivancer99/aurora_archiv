@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:56",
+ "updated": "2026-12-23T16:03",
  "source_obs": "GFZ Potsdam Kp (CC BY 4.0)",
  "names": {
   "noaa": "NOAA SWPC (3 giorni)",
@@ -717,16 +717,16 @@
   "formula": "Kp = a + b*ln(1 + Phi/1000), Phi = v^(4/3) Bt^(2/3) sin^(8/3)(theta/2) medio sullo slot"
  },
  "counts": {
-  "hpo_enlil": 2,
-  "noaa27": 1,
-  "gfz_swift": 2,
   "hpo_mean": 2,
-  "hpo_euhforia": 1,
+  "recur27": 746,
+  "gfz_swift": 2,
+  "noaa27": 1,
+  "hpo_enlil": 2,
   "hpo_aceprop": 2,
   "noaa": 800,
+  "persist": 799,
   "hpo_swpc": 2,
-  "recur27": 746,
-  "persist": 799
+  "hpo_euhforia": 1
  },
  "weights": {
   "0-24": {
