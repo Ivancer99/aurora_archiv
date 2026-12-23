@@ -30,8 +30,10 @@ def context(u):
     r, b = get(u); t = b.decode('utf-8', 'replace')
     for m in re.finditer(r'https?://[^"\' <>]+\.(?:jpe?g|png)', t, re.I):
         if 'spaceweatherlive' in m.group(0) or 'google' in m.group(0): continue
-        win = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' | ', t[max(0, m.start() - 1500):m.end() + 1500]))
-        print('\n### ' + m.group(0) + '\n  ' + win[:1400])
+        caps = re.findall(r'data-caption="([^"]+)"', t[max(0, m.start() - 3000):m.start()])
+        tag = t[max(0, m.start() - 400):m.end() + 200].replace('\n', ' ')
+        attrs = re.findall(r'data-[a-z-]+="[^"]{0,80}"', tag)
+        print('CAM', m.group(0), '|', caps[-1] if caps else '?', '|', ' '.join(attrs)[:300])
 
 if '--context' in sys.argv:
     context('https://www.spaceweatherlive.com/en/auroral-activity/webcams.html'); sys.exit(0)
