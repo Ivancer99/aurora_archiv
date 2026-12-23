@@ -28,9 +28,10 @@ def discover():
 
 def context(u):
     r, b = get(u); t = b.decode('utf-8', 'replace')
-    for m in re.finditer(r'<img[^>]+src=["\']([^"\']+\.(?:jpe?g|png))', t, re.I):
-        before = re.sub(r'<[^>]+>', ' ', t[max(0, m.start() - 900):m.start()]); after = re.sub(r'<[^>]+>', ' ', t[m.end():m.end() + 500])
-        print('\n### ' + m.group(1) + '\n  PRIMA: ' + re.sub(r'\s+', ' ', before)[-300:] + '\n  DOPO: ' + re.sub(r'\s+', ' ', after)[:250])
+    for m in re.finditer(r'https?://[^"\' <>]+\.(?:jpe?g|png)', t, re.I):
+        if 'spaceweatherlive' in m.group(0) or 'google' in m.group(0): continue
+        win = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' | ', t[max(0, m.start() - 1500):m.end() + 1500]))
+        print('\n### ' + m.group(0) + '\n  ' + win[:1400])
 
 if '--context' in sys.argv:
     context('https://www.spaceweatherlive.com/en/auroral-activity/webcams.html'); sys.exit(0)
