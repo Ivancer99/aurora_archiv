@@ -26,5 +26,13 @@ def discover():
         except Exception as e:
             print(f'\n=== {p} ERRORE {e}')
 
+def context(u):
+    r, b = get(u); t = b.decode('utf-8', 'replace')
+    for m in re.finditer(r'<img[^>]+src=["\']([^"\']+\.(?:jpe?g|png))', t, re.I):
+        before = re.sub(r'<[^>]+>', ' ', t[max(0, m.start() - 900):m.start()]); after = re.sub(r'<[^>]+>', ' ', t[m.end():m.end() + 500])
+        print('\n### ' + m.group(1) + '\n  PRIMA: ' + re.sub(r'\s+', ' ', before)[-300:] + '\n  DOPO: ' + re.sub(r'\s+', ' ', after)[:250])
+
+if '--context' in sys.argv:
+    context('https://www.spaceweatherlive.com/en/auroral-activity/webcams.html'); sys.exit(0)
 if '--discover' in sys.argv:
     discover(); sys.exit(0)
