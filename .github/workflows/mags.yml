@@ -1,0 +1,31 @@
+name: Magnetometri (ogni 20 minuti)
+
+# Attività geomagnetica misurata a terra in tutto il mondo (INTERMAGNET, USGS, IMAGE/FMI).
+# Il risultato va nel ramo "live", riscritto ogni volta (nessuno storico, la repo non cresce).
+on:
+  schedule:
+    - cron: "4,24,44 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mags
+  cancel-in-progress: true
+
+jobs:
+  mags:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scarica e analizza i magnetometri
+        run: python3 tools/aurora_mags.py /tmp/mags.json
+      - name: Pubblica nel ramo live
+        run: |
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git checkout -q --orphan live-tmp && git rm -rqf . && cp /tmp/mags.json mags.json
+          printf 'Dati in tempo reale per l app Meteo (riscritti ogni 20 minuti). Vedi il ramo main.\n' > README.md
+          git add mags.json README.md && git commit -qm "Magnetometri $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f origin HEAD:live

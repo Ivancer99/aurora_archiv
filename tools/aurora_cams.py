@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Webcam del cielo (all-sky) per l'app: controlla ogni 3 ore quali immagini sono raggiungibili e aggiornate.
 Scrive cams.json. Con --discover elenca le immagini trovate nelle pagine dei vari osservatori (per aggiungerne di nuove)."""
-import json, re, sys, time, urllib.request
+import json, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 UA = {'User-Agent': 'MeteoApp/1.1 (+https://github.com/Ivancer99/meteo)'}
@@ -66,29 +66,80 @@ CAMS = [
     ['Hope (New Jersey)', 40.91, -74.97, 'https://www.allskycam.com/u/627/latest_full.jpg', 'https://www.allskycam.com/'],
     ['Mayhill (New Mexico)', 32.90, -105.47, 'https://allsky.linuxkidd.com/image-fullsize.jpg', 'https://allsky.linuxkidd.com/'],
     ['Craigie (Australia Occ.)', -31.79, 115.77, 'https://www.allskycam.com/u/606/latest_full.jpg', 'https://www.allskycam.com/'],
+    ['Kingston (Tasmania)', -42.98, 147.31, 'https://www.allskycam.com/u/539/latest_full.jpg', 'https://www.allskycam.com/u.php?u=539'],
     ['Sydney', -33.87, 151.21, 'https://admin.meteobridge.com/cam/9c25cda08544cf0db24b350b27d1e5f5/camplus.jpg', 'https://www.meteobridge.com/'],
 ]
 
-def check():
-    now = datetime.now(timezone.utc); out = []
-    for name, lat, lon, url, link in CAMS:
-        c = {'name': name, 'lat': lat, 'lon': lon, 'url': url, 'link': link, 'checked': now.strftime('%Y-%m-%dT%H:%M')}
+import os
+GEO = 'geo.json'   # cache dei luoghi già cercati (Nominatim)
+
+def scrape_swl():
+    """Elenco di webcam di SpaceWeatherLive: didascalia + collegamento (immagine, video YouTube o pagina)."""
+    out = []
+    try:
+        r, b = get('https://www.spaceweatherlive.com/en/auroral-activity/webcams.html'); t = b.decode('utf-8', 'replace')
+    except Exception as e:
+        print('SpaceWeatherLive non disponibile', e); return out
+    for m in re.finditer(r'<a\b[^>]*>', t):
+        tag = m.group(0); cap = re.search(r'data-caption="([^"]+)"', tag); href = re.search(r'href="([^"]+)"', tag)
+        if not href or not ('list-group-item' in tag or cap): continue
+        name = cap.group(1) if cap else re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t[m.end():m.end() + 300]).split('<')[0]).strip()
+        name = re.sub(r'\s+', ' ', name).strip()
+        u = href.group(1)
+        if not u.startswith('http') or 'spaceweatherlive' in u or len(name) < 3: continue
+        out.append({'name': name, 'url': u})
+    return out
+
+def kind(u):
+    if re.search(r'youtube\.com|youtu\.be', u): return 'video'
+    if re.search(r'\.(jpe?g|png|gif)(\?|$)', u, re.I): return 'img'
+    return 'web'
+
+def geocode(name, cache):
+    q = re.sub(r'\(.*?\)|\bby\b.*$|\d+$', '', name).strip(' ,')
+    if q in cache: return cache[q]
+    try:
+        time.sleep(1.1)
+        r, b = get('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + urllib.parse.quote(q))
+        j = json.loads(b); cache[q] = [float(j[0]['lat']), float(j[0]['lon'])] if j else None
+    except Exception as e:
+        print('luogo non trovato', q, e); return None
+    return cache[q]
+
+def check(out_file):
+    import urllib.parse  # noqa
+    now = datetime.now(timezone.utc)
+    cache = json.load(open(GEO)) if os.path.exists(GEO) else {}
+    items = [{'name': n, 'lat': la, 'lon': lo, 'url': u, 'link': l, 'src': 'curata'} for n, la, lo, u, l in CAMS]
+    have = {i['url'] for i in items}
+    for e in scrape_swl():
+        if e['url'] in have: continue
+        if kind(e['url']) == 'web' and 'allskycam.com/u.php?u=' in e['url']:   # pagina allskycam -> immagine diretta
+            e['url'] = 'https://www.allskycam.com/u/' + e['url'].split('u=')[1].split('&')[0] + '/latest_full.jpg'
+        pos = geocode(e['name'], cache)
+        if not pos: continue
+        items.append({'name': e['name'], 'lat': pos[0], 'lon': pos[1], 'url': e['url'], 'link': e['url'], 'src': 'SpaceWeatherLive'}); have.add(e['url'])
+    json.dump(cache, open(GEO, 'w'), indent=0, ensure_ascii=False)
+    for c in items:
+        c['kind'] = kind(c['url']); c['checked'] = now.strftime('%Y-%m-%dT%H:%M')
+        if c['kind'] != 'img':
+            c['ok'] = True; continue
         try:
-            r, b = get(url, t=40)
+            r, b = get(c['url'], t=40)
             lm = r.headers.get('Last-Modified')
             c.update(ok=len(b) > 5000, bytes=len(b))
             if lm:
                 d = parsedate_to_datetime(lm); c['lm'] = d.strftime('%Y-%m-%dT%H:%M'); c['age_h'] = round((now - d).total_seconds() / 3600, 1)
         except Exception as e:
             msg = str(e)
-            # irraggiungibile dai server di GitHub (es. solo IPv6): dal telefono può funzionare
             c.update(ok=None if 'unreachable' in msg or 'Name or service' in msg else False, err=msg[:120])
-        out.append(c); print(('OK ' if c.get('ok') else '?? ' if c.get('ok') is None else 'NO ') + name, c.get('bytes'), c.get('age_h'), c.get('err', ''))
-    json.dump({'updated': now.strftime('%Y-%m-%dT%H:%M'), 'cams': out}, open(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else 'cams.json', 'w'), indent=1, ensure_ascii=False)
+    for c in items: print(('OK ' if c.get('ok') else '?? ' if c.get('ok') is None else 'NO ') + c['kind'], c['name'], c.get('age_h', ''), c.get('err', ''))
+    json.dump({'updated': now.strftime('%Y-%m-%dT%H:%M'), 'cams': items}, open(out_file, 'w'), indent=1, ensure_ascii=False)
 
 if "--context" in sys.argv:
     context('https://www.spaceweatherlive.com/en/auroral-activity/webcams.html'); sys.exit(0)
 if '--discover' in sys.argv:
     discover(); sys.exit(0)
 
-check()
+if len(sys.argv) < 2 or not sys.argv[1].startswith('-'):
+    check(sys.argv[1] if len(sys.argv) > 1 else 'cams.json')
