@@ -12,3 +12,5 @@ Riferimenti semplici inclusi nel confronto: persistenza (il Kp resta uguale) e r
 Lo storico NOAA dell'ultimo anno viene dall'archivio NCEI.
 
 Fonti: NOAA SWPC, NOAA NCEI, GFZ Potsdam (Kp e previsioni, CC BY 4.0).
+
+Ogni giro controlla anche le webcam del cielo (`tools/aurora_cams.py` → `cams.json`): raggiungibilità e ora dell'ultima immagine.

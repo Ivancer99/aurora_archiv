@@ -29,9 +29,13 @@ jobs:
       - name: Aggiorna previsioni, misure e punteggi
         run: python3 tools/aurora_archive.py . ${{ inputs.diag && '--diag' || '' }}
 
+      - name: Controlla le webcam del cielo
+        continue-on-error: true
+        run: python3 tools/aurora_cams.py cams.json
+
       - name: Salva
         run: |
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -A snap obs.json phi.json scores.json
+          git add -A snap obs.json phi.json scores.json cams.json
           git commit -qm "Aurora: aggiornamento $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "nessuna novità"; exit 0; }
           git pull -q --rebase origin main && git push -q origin HEAD:main
