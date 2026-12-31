@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:39",
+ "updated": "2026-12-31T17:17",
  "source_obs": "GFZ Potsdam Kp (CC BY 4.0)",
  "names": {
   "noaa": "NOAA SWPC (3 giorni)",
@@ -15,10 +15,10 @@
  "w30": {
   "noaa": {
    "0-24": {
-    "n": 460,
-    "mae": 1.198,
-    "rmse": 1.467,
-    "bias": 0.682,
+    "n": 452,
+    "mae": 1.209,
+    "rmse": 1.477,
+    "bias": 0.694,
     "mae_active": 1.832,
     "n_active": 22,
     "storms": {
@@ -28,10 +28,10 @@
     }
    },
    "24-48": {
-    "n": 444,
-    "mae": 1.256,
-    "rmse": 1.528,
-    "bias": 0.711,
+    "n": 436,
+    "mae": 1.265,
+    "rmse": 1.537,
+    "bias": 0.713,
     "mae_active": 2.175,
     "n_active": 19,
     "storms": {
@@ -41,10 +41,10 @@
     }
    },
    "48-72": {
-    "n": 266,
-    "mae": 1.238,
-    "rmse": 1.512,
-    "bias": 0.599,
+    "n": 263,
+    "mae": 1.235,
+    "rmse": 1.509,
+    "bias": 0.588,
     "mae_active": 2.51,
     "n_active": 15,
     "storms": {
@@ -56,10 +56,10 @@
   },
   "persist": {
    "0-24": {
-    "n": 460,
-    "mae": 1.028,
+    "n": 452,
+    "mae": 1.026,
     "rmse": 1.3,
-    "bias": -0.05,
+    "bias": -0.03,
     "mae_active": 2.394,
     "n_active": 22,
     "storms": {
@@ -69,10 +69,10 @@
     }
    },
    "24-48": {
-    "n": 444,
-    "mae": 1.241,
-    "rmse": 1.539,
-    "bias": -0.101,
+    "n": 436,
+    "mae": 1.243,
+    "rmse": 1.544,
+    "bias": -0.082,
     "mae_active": 3.228,
     "n_active": 19,
     "storms": {
@@ -82,10 +82,10 @@
     }
    },
    "48-72": {
-    "n": 266,
-    "mae": 1.292,
-    "rmse": 1.601,
-    "bias": -0.096,
+    "n": 263,
+    "mae": 1.298,
+    "rmse": 1.608,
+    "bias": -0.088,
     "mae_active": 3.288,
     "n_active": 15,
     "storms": {
@@ -97,10 +97,10 @@
   },
   "recur27": {
    "0-24": {
-    "n": 460,
-    "mae": 1.123,
-    "rmse": 1.503,
-    "bias": -0.299,
+    "n": 452,
+    "mae": 1.135,
+    "rmse": 1.514,
+    "bias": -0.303,
     "mae_active": 3.741,
     "n_active": 22,
     "storms": {
@@ -110,10 +110,10 @@
     }
    },
    "24-48": {
-    "n": 444,
-    "mae": 1.107,
-    "rmse": 1.448,
-    "bias": -0.275,
+    "n": 436,
+    "mae": 1.11,
+    "rmse": 1.453,
+    "bias": -0.293,
     "mae_active": 3.367,
     "n_active": 19,
     "storms": {
@@ -123,10 +123,10 @@
     }
    },
    "48-72": {
-    "n": 266,
-    "mae": 1.134,
-    "rmse": 1.521,
-    "bias": -0.415,
+    "n": 263,
+    "mae": 1.128,
+    "rmse": 1.518,
+    "bias": -0.438,
     "mae_active": 3.776,
     "n_active": 15,
     "storms": {
@@ -319,40 +319,40 @@
  "w90": {
   "noaa": {
    "0-24": {
-    "n": 1435,
-    "mae": 1.238,
-    "rmse": 1.543,
-    "bias": 0.778,
+    "n": 1427,
+    "mae": 1.235,
+    "rmse": 1.537,
+    "bias": 0.772,
     "mae_active": 1.485,
     "n_active": 81,
     "storms": {
      "hit": 6,
      "miss": 21,
-     "false": 88
+     "false": 86
     }
    },
    "24-48": {
-    "n": 1420,
-    "mae": 1.194,
-    "rmse": 1.506,
-    "bias": 0.712,
-    "mae_active": 1.754,
-    "n_active": 76,
+    "n": 1412,
+    "mae": 1.19,
+    "rmse": 1.501,
+    "bias": 0.713,
+    "mae_active": 1.748,
+    "n_active": 73,
     "storms": {
      "hit": 1,
-     "miss": 20,
+     "miss": 19,
      "false": 60
     }
    },
    "48-72": {
-    "n": 881,
-    "mae": 1.169,
-    "rmse": 1.48,
-    "bias": 0.622,
-    "mae_active": 2.107,
-    "n_active": 47,
+    "n": 878,
+    "mae": 1.17,
+    "rmse": 1.481,
+    "bias": 0.627,
+    "mae_active": 2.19,
+    "n_active": 44,
     "storms": {
-     "hit": 1,
+     "hit": 0,
      "miss": 17,
      "false": 22
     }
@@ -360,10 +360,10 @@
   },
   "persist": {
    "0-24": {
-    "n": 1435,
-    "mae": 0.994,
+    "n": 1427,
+    "mae": 0.993,
     "rmse": 1.28,
-    "bias": 0.018,
+    "bias": 0.024,
     "mae_active": 2.078,
     "n_active": 81,
     "storms": {
@@ -373,38 +373,38 @@
     }
    },
    "24-48": {
-    "n": 1420,
-    "mae": 1.232,
-    "rmse": 1.573,
-    "bias": 0.005,
-    "mae_active": 3.058,
-    "n_active": 76,
+    "n": 1412,
+    "mae": 1.226,
+    "rmse": 1.563,
+    "bias": 0.018,
+    "mae_active": 3.01,
+    "n_active": 73,
     "storms": {
      "hit": 0,
-     "miss": 21,
+     "miss": 20,
      "false": 32
     }
    },
    "48-72": {
-    "n": 881,
-    "mae": 1.383,
-    "rmse": 1.74,
-    "bias": 0.043,
-    "mae_active": 3.568,
-    "n_active": 47,
+    "n": 878,
+    "mae": 1.373,
+    "rmse": 1.722,
+    "bias": 0.059,
+    "mae_active": 3.501,
+    "n_active": 44,
     "storms": {
      "hit": 0,
-     "miss": 18,
+     "miss": 17,
      "false": 24
     }
    }
   },
   "recur27": {
    "0-24": {
-    "n": 1435,
-    "mae": 1.116,
-    "rmse": 1.476,
-    "bias": -0.054,
+    "n": 1427,
+    "mae": 1.118,
+    "rmse": 1.479,
+    "bias": -0.051,
     "mae_active": 2.481,
     "n_active": 81,
     "storms": {
@@ -414,29 +414,29 @@
     }
    },
    "24-48": {
-    "n": 1420,
-    "mae": 1.11,
-    "rmse": 1.459,
-    "bias": -0.051,
-    "mae_active": 2.385,
-    "n_active": 76,
+    "n": 1412,
+    "mae": 1.109,
+    "rmse": 1.46,
+    "bias": -0.048,
+    "mae_active": 2.433,
+    "n_active": 73,
     "storms": {
      "hit": 2,
-     "miss": 19,
+     "miss": 18,
      "false": 32
     }
    },
    "48-72": {
-    "n": 881,
-    "mae": 1.136,
-    "rmse": 1.524,
-    "bias": -0.083,
-    "mae_active": 2.871,
-    "n_active": 47,
+    "n": 878,
+    "mae": 1.137,
+    "rmse": 1.525,
+    "bias": -0.08,
+    "mae_active": 3.006,
+    "n_active": 44,
     "storms": {
      "hit": 2,
-     "miss": 16,
-     "false": 19
+     "miss": 15,
+     "false": 18
     }
    }
   },
@@ -664,50 +664,50 @@
  "w365": {
   "noaa": {
    "0-24": {
-    "n": 5819,
-    "mae": 1.201,
-    "rmse": 1.525,
-    "bias": 0.662,
+    "n": 5811,
+    "mae": 1.2,
+    "rmse": 1.524,
+    "bias": 0.661,
     "mae_active": 1.43,
     "n_active": 515,
     "storms": {
      "hit": 65,
      "miss": 128,
-     "false": 387
+     "false": 386
     }
    },
    "24-48": {
-    "n": 5804,
+    "n": 5796,
     "mae": 1.191,
     "rmse": 1.508,
     "bias": 0.567,
-    "mae_active": 1.713,
-    "n_active": 507,
+    "mae_active": 1.716,
+    "n_active": 506,
     "storms": {
      "hit": 26,
      "miss": 158,
-     "false": 250
+     "false": 249
     }
    },
    "48-72": {
-    "n": 3616,
+    "n": 3613,
     "mae": 1.164,
     "rmse": 1.468,
-    "bias": 0.422,
-    "mae_active": 2.002,
-    "n_active": 327,
+    "bias": 0.423,
+    "mae_active": 2.004,
+    "n_active": 325,
     "storms": {
      "hit": 9,
-     "miss": 125,
+     "miss": 124,
      "false": 86
     }
    }
   },
   "persist": {
    "0-24": {
-    "n": 5819,
+    "n": 5811,
     "mae": 1.06,
-    "rmse": 1.409,
+    "rmse": 1.41,
     "bias": -0.014,
     "mae_active": 2.142,
     "n_active": 515,
@@ -718,12 +718,12 @@
     }
    },
    "24-48": {
-    "n": 5804,
+    "n": 5796,
     "mae": 1.334,
     "rmse": 1.737,
-    "bias": -0.011,
-    "mae_active": 2.93,
-    "n_active": 507,
+    "bias": -0.009,
+    "mae_active": 2.932,
+    "n_active": 506,
     "storms": {
      "hit": 18,
      "miss": 166,
@@ -731,25 +731,25 @@
     }
    },
    "48-72": {
-    "n": 3616,
-    "mae": 1.483,
-    "rmse": 1.888,
-    "bias": 0.035,
-    "mae_active": 3.122,
-    "n_active": 327,
+    "n": 3613,
+    "mae": 1.482,
+    "rmse": 1.887,
+    "bias": 0.037,
+    "mae_active": 3.123,
+    "n_active": 325,
     "storms": {
      "hit": 8,
-     "miss": 126,
+     "miss": 125,
      "false": 160
     }
    }
   },
   "recur27": {
    "0-24": {
-    "n": 5819,
+    "n": 5811,
     "mae": 1.241,
     "rmse": 1.633,
-    "bias": 0.036,
+    "bias": 0.034,
     "mae_active": 2.366,
     "n_active": 515,
     "storms": {
@@ -759,12 +759,12 @@
     }
    },
    "24-48": {
-    "n": 5804,
-    "mae": 1.244,
-    "rmse": 1.635,
+    "n": 5796,
+    "mae": 1.245,
+    "rmse": 1.636,
     "bias": 0.037,
-    "mae_active": 2.359,
-    "n_active": 507,
+    "mae_active": 2.363,
+    "n_active": 506,
     "storms": {
      "hit": 19,
      "miss": 165,
@@ -772,15 +772,15 @@
     }
    },
    "48-72": {
-    "n": 3616,
-    "mae": 1.266,
-    "rmse": 1.667,
-    "bias": 0.032,
-    "mae_active": 2.461,
-    "n_active": 327,
+    "n": 3613,
+    "mae": 1.265,
+    "rmse": 1.666,
+    "bias": 0.034,
+    "mae_active": 2.459,
+    "n_active": 325,
     "storms": {
      "hit": 14,
-     "miss": 120,
+     "miss": 119,
      "false": 168
     }
    }
@@ -1027,30 +1027,30 @@
   }
  },
  "nowcast": {
-  "a": -1.1292,
-  "b": 2.1063,
-  "mae": 0.65,
+  "a": -1.0853,
+  "b": 2.0842,
+  "mae": 0.66,
   "n": 67,
   "formula": "Kp = a + b*ln(1 + Phi/1000), Phi = v^(4/3) Bt^(2/3) sin^(8/3)(theta/2) medio sullo slot"
  },
  "counts": {
-  "gfz_swift": 25,
-  "hpo_mean": 25,
-  "noaa": 815,
-  "hpo_swpc": 25,
   "hpo_aceprop": 25,
-  "hpo_enlil": 25,
   "persist": 814,
-  "noaa27": 2,
   "hpo_euhforia": 1,
-  "recur27": 761
+  "noaa27": 2,
+  "gfz_swift": 25,
+  "recur27": 762,
+  "hpo_swpc": 25,
+  "hpo_mean": 25,
+  "noaa": 816,
+  "hpo_enlil": 25
  },
  "weights": {
   "0-24": {
-   "noaa": 0.153,
+   "noaa": 0.154,
    "gfz_swift": 0.042,
    "persist": 0.238,
-   "recur27": 0.189,
+   "recur27": 0.188,
    "hpo_mean": 0.126,
    "hpo_swpc": 0.138,
    "hpo_enlil": 0.095,
@@ -1059,17 +1059,17 @@
   "24-48": {
    "noaa": 0.172,
    "gfz_swift": 0.058,
-   "persist": 0.161,
+   "persist": 0.162,
    "recur27": 0.199,
-   "hpo_mean": 0.148,
+   "hpo_mean": 0.147,
    "hpo_swpc": 0.086,
-   "hpo_enlil": 0.176
+   "hpo_enlil": 0.175
   },
   "48-72": {
-   "noaa": 0.187,
+   "noaa": 0.186,
    "gfz_swift": 0.066,
-   "persist": 0.134,
-   "recur27": 0.198,
+   "persist": 0.135,
+   "recur27": 0.197,
    "hpo_mean": 0.141,
    "hpo_swpc": 0.053,
    "hpo_enlil": 0.221
@@ -1083,11 +1083,11 @@
  "latest": {
   "noaa": {
    "model": "noaa",
-   "issued": "2026-12-31T00:30",
+   "issued": "2026-12-31T12:30",
    "fc": [
     [
      "2026-12-31T00:00",
-     2.33
+     3.33
     ],
     [
      "2027-01-01T00:00",
@@ -1099,7 +1099,7 @@
     ],
     [
      "2026-12-31T03:00",
-     4.67
+     3.33
     ],
     [
      "2027-01-01T03:00",
@@ -1111,7 +1111,7 @@
     ],
     [
      "2026-12-31T06:00",
-     3.67
+     2.33
     ],
     [
      "2027-01-01T06:00",
@@ -1123,7 +1123,7 @@
     ],
     [
      "2026-12-31T09:00",
-     3.33
+     3.67
     ],
     [
      "2027-01-01T09:00",
