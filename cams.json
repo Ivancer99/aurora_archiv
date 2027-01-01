@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T17:36",
+ "updated": "2027-01-01T00:00",
  "cams": [
   {
    "name": "Svalbard · Kjell Henriksen Obs.",
@@ -9,7 +9,7 @@
    "link": "https://kho.unis.no/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": null,
    "err": "<urlopen error [Errno 101] Network is unreachable>"
   },
@@ -21,11 +21,11 @@
    "link": "https://www.panomax.com/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 46452,
-   "lm": "2026-12-31T17:28",
-   "age_h": 0.1
+   "bytes": 41220,
+   "lm": "2026-12-31T23:58",
+   "age_h": 0.0
   },
   {
    "name": "Tromsø / Skibotn (UiT)",
@@ -35,10 +35,10 @@
    "link": "https://fox.phys.uit.no/ASC/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
    "bytes": 208697,
-   "lm": "2026-12-31T17:35",
+   "lm": "2027-01-01T00:00",
    "age_h": 0.0
   },
   {
@@ -49,11 +49,11 @@
    "link": "https://www.yr.no/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 201772,
-   "lm": "2026-12-31T17:32",
-   "age_h": 0.1
+   "bytes": 190547,
+   "lm": "2026-12-31T23:46",
+   "age_h": 0.2
   },
   {
    "name": "Loen (Vestland)",
@@ -63,11 +63,11 @@
    "link": "https://www.panomax.com/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 85430,
-   "lm": "2026-12-31T17:22",
-   "age_h": 0.2
+   "bytes": 83659,
+   "lm": "2026-12-31T23:42",
+   "age_h": 0.3
   },
   {
    "name": "Brekke (Vestland)",
@@ -77,11 +77,11 @@
    "link": "https://www.yr.no/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 56564,
-   "lm": "2026-12-31T17:30",
-   "age_h": 0.1
+   "bytes": 54996,
+   "lm": "2026-12-31T23:45",
+   "age_h": 0.2
   },
   {
    "name": "Kiruna (IRF)",
@@ -91,10 +91,10 @@
    "link": "https://www.irf.se/en/forskning/kago/firmamentkamera/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 481637,
-   "lm": "2026-12-31T17:35",
+   "bytes": 511507,
+   "lm": "2027-01-01T00:00",
    "age_h": 0.0
   },
   {
@@ -105,11 +105,11 @@
    "link": "https://www.sgo.fi/Data/RealTime/allinone.php",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
    "bytes": 117928,
    "lm": "2026-12-31T07:20",
-   "age_h": 10.3
+   "age_h": 16.7
   },
   {
    "name": "Porjus nord",
@@ -119,11 +119,11 @@
    "link": "https://uk.jokkmokk.jp/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 59485,
-   "lm": "2026-12-31T17:35",
-   "age_h": 0.0
+   "bytes": 59502,
+   "lm": "2027-01-01T00:00",
+   "age_h": -0.0
   },
   {
    "name": "Porjus ovest",
@@ -133,11 +133,11 @@
    "link": "https://uk.jokkmokk.jp/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 66350,
-   "lm": "2026-12-31T17:35",
-   "age_h": 0.0
+   "bytes": 63911,
+   "lm": "2027-01-01T00:00",
+   "age_h": -0.0
   },
   {
    "name": "Kevo (FMI)",
@@ -147,10 +147,10 @@
    "link": "https://aurorasnow.fmi.fi/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": false,
    "bytes": 0,
-   "lm": "2026-12-31T17:35",
+   "lm": "2026-12-31T23:59",
    "age_h": 0.0
   },
   {
@@ -161,10 +161,10 @@
    "link": "https://aurorasnow.fmi.fi/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
    "bytes": 15165,
-   "lm": "2026-12-31T17:35",
+   "lm": "2026-12-31T23:59",
    "age_h": 0.0
   },
   {
@@ -175,10 +175,10 @@
    "link": "https://www.sgo.fi/Data/RealTime/allinone.php",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 153164,
-   "lm": "2026-12-31T17:36",
+   "bytes": 160663,
+   "lm": "2027-01-01T00:00",
    "age_h": -0.0
   },
   {
@@ -189,10 +189,10 @@
    "link": "https://www.sgo.fi/Data/RealTime/allinone.php",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 19712,
-   "lm": "2026-12-31T17:34",
+   "bytes": 20656,
+   "lm": "2026-12-31T23:58",
    "age_h": 0.0
   },
   {
@@ -203,11 +203,9 @@
    "link": "https://www.sgo.fi/Data/Optical/latest_skyi.php",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
-   "ok": true,
-   "bytes": 214025,
-   "lm": "2026-12-31T17:35",
-   "age_h": 0.0
+   "checked": "2027-01-01T00:00",
+   "ok": false,
+   "err": "IncompleteRead(180452 bytes read, 928 more expected)"
   },
   {
    "name": "Syrjävaara, Kaavi",
@@ -217,10 +215,10 @@
    "link": "https://www.syrjavaara.fi/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 17282,
-   "lm": "2026-12-31T17:34",
+   "bytes": 15841,
+   "lm": "2026-12-31T23:58",
    "age_h": 0.0
   },
   {
@@ -231,11 +229,11 @@
    "link": "https://aurorasnow.fmi.fi/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 365306,
-   "lm": "2026-12-31T17:35",
-   "age_h": 0.0
+   "bytes": 401434,
+   "lm": "2027-01-01T00:00",
+   "age_h": -0.0
   },
   {
    "name": "Nyrölä cielo intero",
@@ -245,11 +243,11 @@
    "link": "https://aurorasnow.fmi.fi/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 154610,
-   "lm": "2026-12-31T17:35",
-   "age_h": 0.0
+   "bytes": 256028,
+   "lm": "2027-01-01T00:00",
+   "age_h": -0.0
   },
   {
    "name": "Metsähovi, Kirkkonummi",
@@ -259,11 +257,11 @@
    "link": "https://aurorasnow.fmi.fi/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 158771,
-   "lm": "2026-12-31T17:35",
-   "age_h": 0.0
+   "bytes": 161445,
+   "lm": "2027-01-01T00:00",
+   "age_h": -0.0
   },
   {
    "name": "Helsinki (FMI)",
@@ -273,10 +271,10 @@
    "link": "https://space.fmi.fi/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 412241,
-   "lm": "2026-12-31T17:35",
+   "bytes": 421482,
+   "lm": "2027-01-01T00:00",
    "age_h": 0.0
   },
   {
@@ -287,7 +285,7 @@
    "link": "https://starvisor.ru/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": false,
    "err": "HTTP Error 404: Not Found"
   },
@@ -299,7 +297,7 @@
    "link": "https://starvisor.ru/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": false,
    "err": "HTTP Error 404: Not Found"
   },
@@ -311,7 +309,7 @@
    "link": "https://starvisor.ru/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": false,
    "err": "HTTP Error 404: Not Found"
   },
@@ -323,11 +321,11 @@
    "link": "https://www.foto-webcam.eu/webcam/ettelsberg/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 337970,
-   "lm": "2026-12-31T17:31",
-   "age_h": 0.1
+   "bytes": 287889,
+   "lm": "2026-12-31T23:30",
+   "age_h": 0.5
   },
   {
    "name": "Yellowknife (AuroraMAX)",
@@ -337,10 +335,10 @@
    "link": "https://www.asc-csa.gc.ca/eng/astronomy/auroramax/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 85564,
-   "lm": "2026-12-31T17:36",
+   "bytes": 85621,
+   "lm": "2027-01-01T00:00",
    "age_h": -0.0
   },
   {
@@ -351,10 +349,10 @@
    "link": "https://www.nps.gov/isro/learn/photosmultimedia/webcams.htm",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 1838012,
-   "lm": "2026-12-31T17:33",
+   "bytes": 641344,
+   "lm": "2026-12-31T23:57",
    "age_h": 0.0
   },
   {
@@ -365,10 +363,10 @@
    "link": "https://www.allskycam.com/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 9460,
-   "lm": "2026-12-31T17:33",
+   "bytes": 9471,
+   "lm": "2026-12-31T23:58",
    "age_h": 0.0
   },
   {
@@ -379,11 +377,11 @@
    "link": "https://allsky.linuxkidd.com/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 1030158,
-   "lm": "2026-12-31T17:35",
-   "age_h": 0.0
+   "bytes": 1037090,
+   "lm": "2027-01-01T00:00",
+   "age_h": -0.0
   },
   {
    "name": "Craigie (Australia Occ.)",
@@ -393,9 +391,11 @@
    "link": "https://www.allskycam.com/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": false,
-   "err": "HTTP Error 404: Not Found"
+   "bytes": 0,
+   "lm": "2026-12-31T23:56",
+   "age_h": 0.1
   },
   {
    "name": "Kingston (Tasmania)",
@@ -405,11 +405,11 @@
    "link": "https://www.allskycam.com/u.php?u=539",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": false,
    "bytes": 139914,
    "lm": "2025-11-26T06:32",
-   "age_h": 9611.1,
+   "age_h": 9617.5,
    "err": "immagine ferma da 400 giorni"
   },
   {
@@ -420,10 +420,10 @@
    "link": "https://www.meteobridge.com/",
    "src": "curata",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true,
-   "bytes": 125416,
-   "lm": "2026-12-31T17:31",
+   "bytes": 216184,
+   "lm": "2026-12-31T23:56",
    "age_h": 0.1
   },
   {
@@ -434,7 +434,7 @@
    "link": "https://blackauroranook.com/live",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -445,7 +445,7 @@
    "link": "https://lightsoverlapland.com/aurora-webcam/",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -456,7 +456,7 @@
    "link": "https://fabianwimmer.com/abisko-allsky-webcam-live-northern-lights-weather/",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -467,7 +467,7 @@
    "link": "https://www.youtube.com/watch?v=ccTVAhJU5lg",
    "src": "SpaceWeatherLive",
    "kind": "video",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -478,7 +478,7 @@
    "link": "https://www.youtube.com/watch?v=rKfecmmzzw0",
    "src": "SpaceWeatherLive",
    "kind": "video",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -489,7 +489,7 @@
    "link": "https://www.youtube.com/watch?v=HuCjMGI8fKg",
    "src": "SpaceWeatherLive",
    "kind": "video",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -500,7 +500,7 @@
    "link": "https://www.thehighlandcenter.is/northern-lights/webcam",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -511,7 +511,7 @@
    "link": "https://landhotel.is/index.php/northernlights-live",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -522,7 +522,7 @@
    "link": "https://www.netnurds.com/",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -533,11 +533,11 @@
    "link": "https://archive.allsky.tv/AMS89/LATEST/010893.jpg",
    "src": "SpaceWeatherLive",
    "kind": "img",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": false,
    "bytes": 20861,
    "lm": "2026-01-14T09:00",
-   "age_h": 8432.6,
+   "age_h": 8439.0,
    "err": "immagine ferma da 351 giorni"
   },
   {
@@ -548,7 +548,7 @@
    "link": "https://www.youtube.com/watch?v=hfF9bhaBuvw",
    "src": "SpaceWeatherLive",
    "kind": "video",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -559,7 +559,7 @@
    "link": "https://video.auroracam.ru/page/mmeWvVgS",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -570,7 +570,7 @@
    "link": "https://www.shetlandwebcams.com/cliff-cam-3/",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -581,7 +581,7 @@
    "link": "https://kap-arkona.panomax.com/vitt",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -592,7 +592,7 @@
    "link": "https://kap-arkona.panomax.com/peilturm",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -603,7 +603,7 @@
    "link": "https://www.youtube.com/watch?v=atakzXwhXVM",
    "src": "SpaceWeatherLive",
    "kind": "video",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -614,7 +614,7 @@
    "link": "https://www.youtube.com/watch?v=ryq2f01FWUg",
    "src": "SpaceWeatherLive",
    "kind": "video",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -625,7 +625,7 @@
    "link": "https://www.youtube.com/watch?v=XEKZCn4gCIU",
    "src": "SpaceWeatherLive",
    "kind": "video",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -636,7 +636,7 @@
    "link": "https://www.youtube.com/watch?v=KAvqFpBQJI4",
    "src": "SpaceWeatherLive",
    "kind": "video",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -647,7 +647,7 @@
    "link": "https://pizzomatro.roundshot.com",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -658,7 +658,7 @@
    "link": "https://www.youtube.com/watch?v=a0i1Kg6fROg",
    "src": "SpaceWeatherLive",
    "kind": "video",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -669,7 +669,7 @@
    "link": "https://www.youtube.com/watch?v=_YomWp1APOk",
    "src": "SpaceWeatherLive",
    "kind": "video",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -680,7 +680,7 @@
    "link": "https://allsky.gi.alaska.edu/",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -691,7 +691,7 @@
    "link": "https://www.theaurorachasers.com/aurorawebcam",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -702,7 +702,7 @@
    "link": "https://www.youtube.com/watch?v=k7S5IkS_FTA",
    "src": "SpaceWeatherLive",
    "kind": "video",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -713,7 +713,7 @@
    "link": "https://www.neoc.com/webcam3/",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   },
   {
@@ -724,7 +724,7 @@
    "link": "https://www.antarctica.gov.au/antarctic-operations/webcams/davis/",
    "src": "SpaceWeatherLive",
    "kind": "web",
-   "checked": "2026-12-31T17:36",
+   "checked": "2027-01-01T00:00",
    "ok": true
   }
  ]
